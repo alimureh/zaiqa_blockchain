@@ -2,9 +2,9 @@
 
 **MG3012 Blockchain Technology for Business — Final Project (Fall 2026)**
 
-> **Live site:** `https://<your-project>.vercel.app` &nbsp;·&nbsp; **Network:** Ethereum Sepolia
-> **ZaiqaToken (ZQA):** `0x…` &nbsp;·&nbsp; **Zaiqa (main + Visit Stamp NFT):** `0x…`
-> **GitHub:** `https://github.com/<you>/zaiqa`
+> **Live site:** `https://zaiqablockchain-frontend.vercel.app` &nbsp;·&nbsp; **Network:** Ethereum Sepolia
+> **ZaiqaToken (ZQA):** `0xAa304E722A028e92bc474F35c1a6377c4196B4a4` &nbsp;·&nbsp; **Zaiqa (main + Visit Stamp NFT):** `0xccAf4Ba7ED1Dc41CDd964e406B518da0337f978c`
+> **GitHub:** ``
 
 ---
 
@@ -145,6 +145,6 @@ The 15 Islamabad listings contain public information only (name, sector, cuisine
 
 ## 10. Team
 
-- Member 1 — `name`, `roll no.`
-- Member 2 — `name`, `roll no.`
-- Member 3 — `name`, `roll no.`
+- Member 1 — `Alishba Mughees`, `24I-5520`
+- Member 2 — `Maryam Adil`, `24I-5629`
+- Member 3 — `Khudija Irshad`, `24I-5548`
