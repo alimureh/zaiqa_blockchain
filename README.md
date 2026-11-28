@@ -4,7 +4,7 @@
 
 > **Live site:** `https://zaiqablockchain-frontend.vercel.app` &nbsp;·&nbsp; **Network:** Ethereum Sepolia
 > **ZaiqaToken (ZQA):** `0xAa304E722A028e92bc474F35c1a6377c4196B4a4` &nbsp;·&nbsp; **Zaiqa (main + Visit Stamp NFT):** `0xccAf4Ba7ED1Dc41CDd964e406B518da0337f978c`
-> **GitHub:** ``
+> **GitHub:** `https://github.com/alimureh/zaiqa_blockchain/tree/main`
 
 ---
 
