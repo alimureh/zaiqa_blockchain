@@ -1,0 +1,28 @@
+
+> test
+> node compile.js opt && node run-tests.js
+
+Zaiqa deployed size 22929 bytes
+ZaiqaToken deployed size 2623 bytes
+
+
+
+✔ seeded 2
+✔ codes issued
+✔ reverts: review without stamp → missing revert data
+✔ alice verified stamp
+✔ reverts: code reuse → missing revert data
+✔ reverts: self check-in at claimed restaurant → missing revert data
+✔ bob self check-in Lost Tribe
+✔ reverts: cooldown → transaction execution reverted
+✔ alice review
+✔ reverts: double review → missing revert data
+✔ bob review
+  alice ZQA 35.0 | bob ZQA 5.0
+✔ reverts: soulbound transfer → missing revert data
+✔ reverts: perk without visits → missing revert data
+✔ alice redeemed perk; cafe now has 20.0 ZQA
+✔ cafe stats visits=1 reviews=1 avg=9
+✔ leaderboard members 2
+✔ tokenURI json ok: Zaiqa Stamp #0 - Campus Cafe
+✔ getAllRestaurants 3 | reviewsOf cafe 1

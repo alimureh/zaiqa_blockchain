@@ -1,0 +1,9 @@
+{
+  "language": "Solidity",
+  "settings": {
+    "optimizer": { "enabled": true, "runs": 200 },
+    "evmVersion": "shanghai",
+    "outputSelection": { "*": { "": ["ast"], "*": ["abi", "metadata", "evm.bytecode", "evm.deployedBytecode"] } }
+  },
+  "compilerVersion": "0.8.24"
+}

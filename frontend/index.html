@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zaiqa — your taste, remembered</title>
+  <meta name="description" content="Zaiqa remembers every restaurant you've tried and only lets people who actually visited leave a review. Built on Ethereum (Sepolia)." />
+  <meta name="theme-color" content="#F5B700" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%23F5B700' stroke='%231B2A6B' stroke-width='6'/%3E%3Ctext x='32' y='42' font-size='30' text-anchor='middle' fill='%231B2A6B' font-family='Georgia' font-weight='bold'%3EZ%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- ───────────── Top bar ───────────── -->
+  <header class="topbar">
+    <a href="#home" class="brand" data-nav="home" aria-label="Zaiqa home">
+      <span class="brand-urdu" lang="ur">ذائقہ</span>
+      <span class="brand-latin">Zaiqa</span>
+    </a>
+    <nav class="tabs" aria-label="Main">
+      <a href="#explore" data-nav="explore">Explore</a>
+      <a href="#hungry" data-nav="hungry">I'm hungry</a>
+      <a href="#passport" data-nav="passport">Passport</a>
+      <a href="#leaderboard" data-nav="leaderboard">Leaderboard</a>
+      <a href="#restaurants" data-nav="restaurants">For restaurants</a>
+    </nav>
+    <div class="wallet-area">
+      <span class="zqa-pill" id="zqaPill" hidden><b id="zqaBal">0</b> ZQA</span>
+      <button class="btn btn-ink" id="connectBtn">Connect wallet</button>
+    </div>
+  </header>
+
+  <div class="banner" id="setupBanner" hidden></div>
+
+  <main id="main">
+    <!-- ───────────── HOME ───────────── -->
+    <section class="view" id="view-home" data-view="home">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="hero-urdu" lang="ur">ذائقہ</p>
+          <h1>Remember every bite. Trust every review.</h1>
+          <p class="lede">Zaiqa keeps a memory of every place you've eaten in Islamabad — what you ordered and how good it was. Reviews can only be written by people who can prove they were actually there, so nobody can buy a fake five stars.</p>
+          <div class="hero-actions">
+            <a class="btn btn-chili btn-lg" href="#hungry" data-nav="hungry">I'm hungry, pick for me</a>
+            <a class="btn btn-ghost btn-lg" href="#explore" data-nav="explore">Explore restaurants</a>
+          </div>
+        </div>
+
+        <div class="hero-stage" aria-hidden="true">
+          <div class="hero-receipt-wrap"><div class="receipt hero-receipt">
+            <div class="receipt-head">
+              <strong>YOUR NEXT VISIT</strong>
+              <span>Example receipt</span>
+            </div>
+            <div class="receipt-row"><span>Kabuli pulao</span><span>9/10</span></div>
+            <div class="receipt-row"><span>Namkeen karahi</span><span>8/10</span></div>
+            <div class="receipt-row"><span>Doodh patti</span><span>10/10</span></div>
+            <div class="receipt-row total"><span>Your verdict</span><span>9/10</span></div>
+            <div class="receipt-foot">Stamped on block #7,481,203</div>
+          </div></div>
+          <div class="stamp hero-stamp">
+            <svg viewBox="0 0 200 200"><use href="#stamp-art" /></svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="home-band">
+        <ol class="steps">
+          <li>
+            <h3>Eat somewhere</h3>
+            <p>Scan the QR code at the counter. You get a Visit Stamp in your wallet that can never be sold or transferred.</p>
+          </li>
+          <li>
+            <h3>Rate what you ate</h3>
+            <p>Score the place and each dish. Only stamp holders can review, one review per visit, and nobody can delete it.</p>
+          </li>
+          <li>
+            <h3>Never blank out again</h3>
+            <p>Next time someone asks "where should we eat?", Zaiqa picks from places <em>you</em> already loved.</p>
+          </li>
+        </ol>
+
+        <div class="live-stats" id="liveStats">
+          <div><b data-stat="restaurants">–</b><span>restaurants listed</span></div>
+          <div><b data-stat="stamps">–</b><span>visits stamped</span></div>
+          <div><b data-stat="reviews">–</b><span>reviews nobody can fake</span></div>
+          <div><b data-stat="members">–</b><span>foodies on the board</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────── EXPLORE ───────────── -->
+    <section class="view" id="view-explore" data-view="explore" hidden>
+      <div class="view-head">
+        <h2>Explore Islamabad</h2>
+        <p>Gold seal: the restaurant issues its own QR codes, so every review is verified. Grey seal: unclaimed listing, reviews come from GPS check-ins.</p>
+      </div>
+      <div class="filters" id="cuisineFilters" role="group" aria-label="Filter by cuisine"></div>
+      <label class="search">
+        <span class="sr-only">Search restaurants</span>
+        <input id="searchInput" type="search" placeholder="Search by name or sector — try “F-7” or “sushi”" />
+      </label>
+      <div class="board-grid" id="restaurantGrid"></div>
+    </section>
+
+    <!-- ───────────── I'M HUNGRY ───────────── -->
+    <section class="view" id="view-hungry" data-view="hungry" hidden>
+      <div class="hungry">
+        <div class="view-head">
+          <h2>What are we eating?</h2>
+          <p>Zaiqa looks at what you've rated, how long it's been since you went, and what you're in the mood for. Add friends' wallets to find a place everyone liked.</p>
+        </div>
+
+        <div class="hungry-controls">
+          <fieldset class="mood">
+            <legend>In the mood for</legend>
+            <div class="filters" id="moodFilters"></div>
+          </fieldset>
+          <fieldset class="group">
+            <legend>Eating with friends? <span class="muted">(optional)</span></legend>
+            <div class="friend-input">
+              <input id="friendInput" placeholder="Paste a friend's wallet address 0x…" spellcheck="false" />
+              <button class="btn btn-ghost" id="addFriendBtn">Add</button>
+            </div>
+            <ul class="friend-list" id="friendList"></ul>
+          </fieldset>
+        </div>
+
+        <button class="btn btn-chili btn-xl" id="pickBtn">Pick for me</button>
+
+        <div class="slot" id="slot" hidden>
+          <div class="slot-window"><div class="slot-reel" id="slotReel"></div></div>
+          <p class="slot-reason" id="slotReason"></p>
+        </div>
+        <div class="shortlist" id="shortlist"></div>
+      </div>
+    </section>
+
+    <!-- ───────────── PASSPORT ───────────── -->
+    <section class="view" id="view-passport" data-view="passport" hidden>
+      <div class="passport-wrap">
+        <aside class="passport-cover">
+          <p class="cover-urdu" lang="ur">ذائقہ</p>
+          <p class="cover-title">Food Passport</p>
+          <div class="cover-emblem"><svg viewBox="0 0 200 200"><use href="#stamp-art" /></svg></div>
+          <dl class="cover-meta">
+            <div><dt>Holder</dt><dd id="ppHolder">Connect your wallet</dd></div>
+            <div><dt>Rank</dt><dd id="ppRank">—</dd></div>
+            <div><dt>Balance</dt><dd id="ppBalance">— ZQA</dd></div>
+          </dl>
+          <div class="rank-meter"><div id="rankFill"></div></div>
+          <p class="rank-next" id="rankNext"></p>
+        </aside>
+
+        <div class="passport-pages">
+          <h2>Your stamps</h2>
+          <div class="stamp-page" id="stampPage"></div>
+
+          <h2>Your taste memory</h2>
+          <p class="muted">Every dish you've rated, best first. This is what Zaiqa uses when you can't decide.</p>
+          <div class="dish-memory" id="dishMemory"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────── LEADERBOARD ───────────── -->
+    <section class="view" id="view-leaderboard" data-view="leaderboard" hidden>
+      <div class="view-head">
+        <h2>Top foodies</h2>
+        <p>Score = 3 per verified visit + 2 per review + 1 per check-in. Everything here is read straight from the blockchain.</p>
+      </div>
+      <ol class="leaderboard" id="leaderboard"></ol>
+    </section>
+
+    <!-- ───────────── FOR RESTAURANTS ───────────── -->
+    <section class="view" id="view-restaurants" data-view="restaurants" hidden>
+      <div class="view-head">
+        <h2>For restaurants & campus cafés</h2>
+        <p>Show a QR code at your counter. Each code works once, so every review on your page comes from a real customer.</p>
+      </div>
+
+      <div class="dash" id="dash">
+        <div class="dash-panel" id="myRestaurantsPanel">
+          <h3>Your restaurants</h3>
+          <div id="myRestaurants" class="muted">Connect your wallet to see restaurants you own.</div>
+        </div>
+
+        <div class="dash-panel">
+          <h3>Register a new restaurant or café</h3>
+          <form id="registerForm" class="form">
+            <label>Name<input name="name" maxlength="48" required placeholder="e.g. Campus Café" /></label>
+            <label>Area<input name="area" required placeholder="e.g. H-11, NUST" /></label>
+            <label>Cuisine<input name="cuisine" required placeholder="e.g. Café" /></label>
+            <button type="button" class="btn btn-ghost btn-sm" id="useMyLocation">Use my current location</button>
+            <input type="hidden" name="lat" /><input type="hidden" name="lng" />
+            <p class="muted small" id="locHint">Location helps customers find you. Optional.</p>
+            <button class="btn btn-ink" type="submit">Register on-chain</button>
+          </form>
+        </div>
+
+        <div class="dash-panel" id="adminPanel" hidden>
+          <h3>Platform admin</h3>
+          <p class="muted">You deployed Zaiqa, so you can load the Islamabad listings and hand a listing to its real owner.</p>
+          <button class="btn btn-ink" id="seedBtn">Load 15 Islamabad listings</button>
+          <form id="assignForm" class="form inline">
+            <label>Listing<select name="listing" id="assignSelect"></select></label>
+            <label>Owner wallet<input name="owner" placeholder="0x…" spellcheck="false" required /></label>
+            <button class="btn btn-ghost" type="submit">Assign owner</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ───────────── Restaurant drawer ───────────── -->
+  <div class="drawer-scrim" id="drawerScrim" hidden></div>
+  <aside class="drawer" id="drawer" aria-hidden="true" aria-labelledby="drawerTitle" role="dialog">
+    <button class="drawer-close" id="drawerClose" aria-label="Close">×</button>
+    <div id="drawerBody"></div>
+  </aside>
+
+  <!-- ───────────── Modal (check-in, review, QR) ───────────── -->
+  <div class="modal-scrim" id="modalScrim" hidden>
+    <div class="modal" role="dialog" aria-modal="true" id="modal">
+      <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toasts -->
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <!-- Stamp slam overlay -->
+  <div class="slam" id="slam" hidden>
+    <div class="slam-stamp" id="slamStamp"></div>
+  </div>
+
+  <!-- Shared stamp artwork -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <filter id="ink-rough">
+        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="n" />
+        <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.3 1.45" result="m" />
+        <feComposite in="SourceGraphic" in2="m" operator="in" />
+      </filter>
+      <path id="stamp-arc-top" d="M 38 100 A 62 62 0 0 1 162 100" />
+      <path id="stamp-arc-bot" d="M 30 100 A 70 70 0 0 0 170 100" />
+      <g id="stamp-art" filter="url(#ink-rough)" fill="none" stroke="currentColor">
+        <circle cx="100" cy="100" r="92" stroke-width="7" />
+        <circle cx="100" cy="100" r="80" stroke-width="2.5" />
+        <text font-family="Schibsted Grotesk, sans-serif" font-weight="800" font-size="15" letter-spacing="3" fill="currentColor" stroke="none">
+          <textPath href="#stamp-arc-top" startOffset="50%" text-anchor="middle">VERIFIED VISIT</textPath>
+        </text>
+        <text x="100" y="116" font-family="Shrikhand, serif" font-size="44" text-anchor="middle" fill="currentColor" stroke="none">Zaiqa</text>
+        <text font-family="Schibsted Grotesk, sans-serif" font-weight="800" font-size="12" letter-spacing="2.2" fill="currentColor" stroke="none">
+          <textPath href="#stamp-arc-bot" startOffset="50%" text-anchor="middle">ISLAMABAD ON-CHAIN</textPath>
+        </text>
+        <path d="M58 132 H142" stroke-width="3" />
+      </g>
+    </defs>
+  </svg>
+
+  <script src="vendor/ethers.umd.min.js"></script>
+  <script src="vendor/qrcode.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
